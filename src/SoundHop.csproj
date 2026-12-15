@@ -16,7 +16,7 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <EmbeddedResource Include="Web/*" />
-    <None Include="../docs/HUONG-DAN.html" Link="HUONG-DAN.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../docs/HUONG-DAN.html" Link="HUONG-DAN.html" ExcludeFromSingleFile="true" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <InternalsVisibleTo Include="Checks" />
   </ItemGroup>
 </Project>
