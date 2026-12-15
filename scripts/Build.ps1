@@ -47,6 +47,16 @@ try {
     }
     $zip = "$folder.zip"
     Compress-Archive -LiteralPath $pack -DestinationPath $zip -Force
+    $verify = Join-Path $root ('out/check-' + [Guid]::NewGuid().ToString('N'))
+    Expand-Archive -LiteralPath $zip -DestinationPath $verify
+    $exe = Join-Path $verify 'SoundHop.exe'
+    $test = Start-Process -FilePath $exe -ArgumentList '--self-test' -PassThru -WindowStyle Hidden
+    if (!$test.WaitForExit(30000)) {
+        $test.Kill()
+        throw 'Timed out testing the extracted app'
+    }
+    if ($test.ExitCode -ne 0) { throw "Extracted executable test failed: $($test.ExitCode)" }
+    Write-Output 'PASS extracted SoundHop.exe, help, Web UI and local audio stream'
     $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
     Set-Content -LiteralPath "$zip.sha256" -Encoding ascii -Value "$hash  $name.zip"
     Write-Output "$zip  SHA256 $hash"
