@@ -2,9 +2,11 @@
 
 Nghe âm thanh từ PC Windows bằng tai nghe Bluetooth đang ghép đôi với iPhone. Dùng chung mạng nội bộ. PC không cần Bluetooth. Không cần cài ứng dụng lên iPhone.
 
+**[Tải SoundHop 1.0.0 Portable cho Windows x64](https://github.com/dangbinhduongwork-ai/SoundHop/releases/download/v1.0.0/SoundHop-1.0.0-Portable-x64.zip)** · [Ghi chú phát hành](https://github.com/dangbinhduongwork-ai/SoundHop/releases/tag/v1.0.0) · [SHA-256](https://github.com/dangbinhduongwork-ai/SoundHop/releases/download/v1.0.0/SoundHop-1.0.0-Portable-x64.zip.sha256)
+
 ## Dùng ngay
 
-1. Giải nén toàn bộ ZIP. Mở **SoundHop.exe**. Máy chạy gói Windows x64 cần .NET Desktop Runtime 10 và ASP.NET Core Runtime 10 x64. Gói Portable từ quy trình CI sẽ kèm runtime.
+1. Giải nén toàn bộ ZIP. Mở **SoundHop.exe**. Bản Portable đã kèm .NET 10. Chỉ bản nhẹ mới cần cài .NET Desktop Runtime 10 và ASP.NET Core Runtime 10 x64.
 2. Ghép tai nghe với iPhone. Kết nối iPhone vào Wi-Fi của cùng bộ phát với PC. Dây Ethernet trên PC cũng dùng được.
 3. Chọn đầu ra mà PC đang phát nhạc, hoặc chọn **Âm thử • Trái rồi phải** để kiểm tra đường truyền. Chọn đúng mạng nhà. Nhấn **Bắt đầu phát**. Nếu Windows hỏi, chỉ cho phép trên mạng riêng đáng tin cậy.
 4. Quét mã bằng Camera của iPhone. Mở trong Safari, chạm **Bắt đầu nghe**. Thử chỉnh âm lượng và chọn bộ đệm. Khi kết thúc, nhấn **Dừng phát** trên PC.

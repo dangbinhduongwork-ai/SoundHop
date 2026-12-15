@@ -12,6 +12,12 @@ Mục tiêu của chủ dự án là nghe âm thanh PC không có Bluetooth qua 
 - Đã đồng bộ nhánh main với [GitHub SoundHop](https://github.com/dangbinhduongwork-ai/SoundHop). Git trong môi trường giới hạn đọc được repo bằng `git -c http.sslBackend=openssl fetch origin` nhưng không dùng được Windows Credential Manager. Đã xuất bản qua kết nối GitHub được người dùng cấp quyền.
 - GitHub có thêm commit khởi tạo .gitattributes. Đã xác minh 13 mốc sau đó có cây tệp trùng khớp từng mốc gốc. Bản gốc 9a8233a và bản trên GitHub 347a487 có cùng mã cây `3dfe64d5117b24228a983fe34ebe3e3c5f9fd5e6`. Nhánh dự phòng `archive/pre-github-9a8233a` chỉ nằm trên máy. Tiếp tục phát triển từ main, không hợp nhất lại lịch sử dự phòng.
 
+## Bản phát hành công khai
+
+- [SoundHop v1.0.0](https://github.com/dangbinhduongwork-ai/SoundHop/releases/tag/v1.0.0) phát hành ngày 16/12/2026 theo giờ Việt Nam. Thẻ v1.0.0 trỏ tới commit `231b3272dd37bc580c4c4460a6f12b2fef02a7b2`.
+- Gói [SoundHop-1.0.0-Portable-x64.zip](https://github.com/dangbinhduongwork-ai/SoundHop/releases/download/v1.0.0/SoundHop-1.0.0-Portable-x64.zip) có 83.920.044 byte. SHA-256 `ff3a8da3f19359acd0215454796b6805e98b238743783652b87b10bb03c28bca` khớp với [bản đã kiểm thử](https://github.com/dangbinhduongwork-ai/SoundHop/actions/runs/49605181955). Gói tải nằm trong mục Releases, độc lập với thời hạn lưu trên Actions.
+- [Lượt phát hành](https://github.com/dangbinhduongwork-ai/SoundHop/actions/runs/49608701583) dùng quy trình một lần đã được gỡ sau khi xác minh. Các lần push thông thường chỉ kiểm thử và đóng gói. Bản tiếp theo cần tăng phiên bản, kiểm tra tệp ZIP và công bố bằng thẻ mới. Không thay thế tệp đã phát hành.
+
 ## Lệnh tái lập
 
 Chạy tại thư mục gốc bằng PowerShell trên Windows x64 với SDK .NET 10. global.json chọn bản 10.0 mới nhất đã cài.
