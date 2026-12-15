@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.log
+*.local
+*.pfx
+*.env
+.env*
+node_modules/
+out/
+artifacts/
+__pycache__/
+*.bundle
+*.zip
+*.tmp
