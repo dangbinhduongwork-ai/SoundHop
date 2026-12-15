@@ -1,4 +1,4 @@
-# Bàn giao SoundHop · 15/12/2026
+# Bàn giao SoundHop · 16/12/2026
 
 ## Đọc trước khi tiếp tục
 
@@ -9,7 +9,8 @@ Mục tiêu của chủ dự án là nghe âm thanh PC không có Bluetooth qua 
 - Nhánh main. Ứng dụng Windows x64 viết bằng C# .NET 10 WPF. Kestrel phục vụ trang HTML/CSS/JS nhúng. Không có package NuGet bên thứ ba, không dùng các tệp LoopPair nằm ngoài repo.
 - Có nút phát và dừng, chọn nguồn, chọn IPv4, mức tín hiệu, chế độ âm thử trái/phải, mã QR riêng theo phiên, khay hệ thống, hướng dẫn ngoại tuyến. Trình duyệt nhận WebSocket PCM 48 kHz 16-bit stereo, chỉnh âm lượng và bộ đệm, hiển thị sóng, kết nối lại sau gián đoạn ngắn.
 - Chủ động chọn PCM WebSocket và WPF để chạy trên máy đã có runtime. WebRTC/Opus và WebView2/TypeScript mới là đề xuất trước khi viết, không phải các thành phần của bản này. Một chiều, không có ứng dụng iOS riêng và không hỗ trợ micro từ xa.
-- Repo cục bộ được tạo trong thư mục SoundHop riêng. origin dự kiến là https://github.com/dangbinhduongwork-ai/SoundHop.git. Trong phiên tạo dự án, git clone, ls-remote và push qua cổng 443 bị chặn. Mở Git GUI hết thời gian chờ. Không giả định repo từ xa rỗng hoặc đã nhận commit. Lần sau kiểm tra ngay.
+- Đã đồng bộ nhánh main với [GitHub SoundHop](https://github.com/dangbinhduongwork-ai/SoundHop). Git trong môi trường giới hạn đọc được repo bằng `git -c http.sslBackend=openssl fetch origin` nhưng không dùng được Windows Credential Manager. Đã xuất bản qua kết nối GitHub được người dùng cấp quyền.
+- GitHub có thêm commit khởi tạo .gitattributes. Đã xác minh 13 mốc sau đó có cây tệp trùng khớp từng mốc gốc. Bản gốc 9a8233a và bản trên GitHub 347a487 có cùng mã cây `3dfe64d5117b24228a983fe34ebe3e3c5f9fd5e6`. Nhánh dự phòng `archive/pre-github-9a8233a` chỉ nằm trên máy. Tiếp tục phát triển từ main, không hợp nhất lại lịch sử dự phòng.
 
 ## Lệnh tái lập
 
@@ -30,7 +31,7 @@ Bộ kiểm thử mở rộng dùng Python 3.11, Playwright cho Python với Chr
 dotnet tests/bin/Release/net10.0-windows/Checks.dll --devices
 ```
 
-Bản ZIP nhẹ dùng chung Desktop Runtime 10 và ASP.NET Core Runtime 10 x64. Dùng tham số -Portable trên máy có NuGet để đóng gói cả runtime. Chế độ Portable và workflow GitHub chưa chạy trong môi trường này. Không dùng tệp out/ để phát hành. Bản ZIP chính thức nằm trong artifacts/. Sau khi giải nén chạy SoundHop.exe --self-test để kiểm tra trên loopback, mã thoát 0 là đạt.
+Bản ZIP nhẹ dùng chung Desktop Runtime 10 và ASP.NET Core Runtime 10 x64. Dùng tham số -Portable trên máy có NuGet để đóng gói cả runtime. GitHub Actions đã [kiểm thử và đóng gói bản Portable](https://github.com/dangbinhduongwork-ai/SoundHop/actions/runs/49604718123) thành công ở commit 347a487. Gói SoundHop-Windows-x64 có ZIP và mã SHA-256. Tệp do Actions lưu có hạn sử dụng. Có thể chạy lại workflow SoundHop Windows để tạo tệp mới. Không dùng tệp out/ để phát hành. Bản ZIP chính thức nằm trong artifacts/. Sau khi giải nén chạy SoundHop.exe --self-test để kiểm tra trên loopback, mã thoát 0 là đạt.
 
 ## Bằng chứng kiểm thử tại máy
 
@@ -44,7 +45,7 @@ Bản ZIP nhẹ dùng chung Desktop Runtime 10 và ASP.NET Core Runtime 10 x64. 
 
 ## Việc kế tiếp theo thứ tự
 
-1. Đối chiếu lịch sử Git từ xa. Nếu trống hoặc có thể fast-forward, đẩy main rồi so sánh git rev-parse HEAD với git ls-remote origin refs/heads/main. Nếu lịch sử khác, fetch, đọc nội dung và hợp nhất có kiểm tra. Không force push. Kiểm tra workflow Windows.
+1. Kiểm tra trạng thái main với origin/main trước khi sửa. Nếu kết nối GitHub ghi thay cho Git trên máy, xác minh nội dung rồi đồng bộ bằng `git merge --ff-only origin/main`. Không force push.
 2. Kiểm thử iPhone thật bằng Âm thử rồi chuyển sang đầu ra Windows. Xác nhận QR, trình duyệt Safari, trái/phải, tai nghe, tắt loa bằng CABLE Input, dừng và quét lại. Thử mất Wi-Fi ngắn, đổi ứng dụng, cuộc gọi, khóa và mở màn hình. Ghi phiên bản iOS và kết quả, loại bỏ địa chỉ và token.
 3. Đo độ trễ từ video đồng bộ hình và âm. Thử 40, 80 và 160 ms trước khi đổi giao thức. Đánh giá phát nền iOS nếu cần. Không tuyên bố đã giải quyết giới hạn chạy nền bằng trang web.
 4. Sau mỗi mốc cập nhật tài liệu, kiểm tra diff, commit và push. Nếu lệnh push gặp lỗi, không xóa commit và không đưa mã QR hay dữ liệu máy vào Git.
