@@ -1,0 +1,74 @@
+name: Publish SoundHop v1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v1.0.0.yml']
+permissions: {}
+concurrency: soundhop-release-v1-0-0
+jobs:
+  publish:
+    if: github.repository == 'dangbinhduongwork-ai/SoundHop' && github.event.before == '231b3272dd37bc580c4c4460a6f12b2fef02a7b2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TARGET: 231b3272dd37bc580c4c4460a6f12b2fef02a7b2
+      FILE: SoundHop-1.0.0-Portable-x64.zip
+    steps:
+      - name: Verify the approved build and download its exact bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/runs/49605181955" | jq -e --arg sha "$TARGET" '
+            .conclusion == "success" and .event == "push" and .head_branch == "main"
+            and .head_sha == $sha and .path == ".github/workflows/windows.yml"'
+          gh api "repos/$GH_REPO/actions/artifacts/16909913279/zip" > artifact.zip
+          echo 'a55cee366e97ec135fc5dbfde95808e9a2d1d178b14203cfd59c2c8d6df10504  artifact.zip' | sha256sum --check
+          unzip -q artifact.zip "$FILE" "$FILE.sha256"
+          echo "ff3a8da3f19359acd0215454796b6805e98b238743783652b87b10bb03c28bca  $FILE" | sha256sum --check
+          tr -d '\r' < "$FILE.sha256" | sha256sum --check --strict -
+          unzip -t "$FILE"
+          unzip -Z1 "$FILE" | grep -Fx 'SoundHop.exe'
+          unzip -Z1 "$FILE" | grep -Fx 'HUONG-DAN.html'
+      - name: Publish the checked ZIP and its SHA-256 sidecar
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'NOTES'
+          Nghe âm thanh từ PC Windows qua tai nghe Bluetooth đã kết nối với iPhone. PC có thể dùng Wi-Fi hoặc dây mạng. iPhone chỉ cần Safari.
+
+          **[Tải SoundHop 1.0.0 cho Windows x64](https://github.com/dangbinhduongwork-ai/SoundHop/releases/download/v1.0.0/SoundHop-1.0.0-Portable-x64.zip)** · Bản Portable đã kèm .NET 10.
+
+          ### Bắt đầu nghe
+
+          1. Giải nén toàn bộ gói ZIP và mở **SoundHop.exe**. Giữ **HUONG-DAN.html** bên cạnh ứng dụng.
+          2. Ghép tai nghe với iPhone. Kết nối iPhone và PC vào cùng mạng nhà.
+          3. Trên PC, chọn nguồn âm thanh và mạng. Bấm **Bắt đầu phát**.
+          4. Quét mã QR bằng Camera iPhone, mở liên kết trong Safari và bấm **Bắt đầu nghe**.
+
+          Để kiểm tra từng kênh, chọn **Âm thử • Trái rồi phải**. Nếu muốn giữ loa PC im lặng và máy có VB-CABLE, chọn **CABLE Input** ở cả Windows và SoundHop.
+
+          ### Tính năng và giới hạn
+
+          - Âm thanh stereo 48 kHz, điều chỉnh âm lượng và chọn bộ đệm 40, 80 hoặc 160 ms.
+          - Một máy nghe mỗi phiên, tự kết nối lại sau gián đoạn ngắn. Bấm **Dừng phát** trên PC để hủy mã QR.
+          - Chỉ dùng mạng riêng tin cậy. Âm thanh truyền qua HTTP và WebSocket không mã hóa. Không chia sẻ mã QR.
+          - Chỉ truyền âm thanh từ PC. iOS có thể tạm dừng khi khóa màn hình. Phiên bản này chưa được kiểm chứng trên iPhone và tai nghe Bluetooth thật.
+
+          ### Kiểm tra tệp tải về
+
+          [Quy trình kiểm thử Windows](https://github.com/dangbinhduongwork-ai/SoundHop/actions/runs/49605181955) đã kiểm tra tệp EXE sau khi giải nén. Bản này chưa ký số. So sánh mã SHA-256 của ZIP với [tệp kiểm tra](https://github.com/dangbinhduongwork-ai/SoundHop/releases/download/v1.0.0/SoundHop-1.0.0-Portable-x64.zip.sha256).
+
+          ```powershell
+          Get-FileHash .\SoundHop-1.0.0-Portable-x64.zip -Algorithm SHA256
+          ```
+
+          `ff3a8da3f19359acd0215454796b6805e98b238743783652b87b10bb03c28bca`
+          NOTES
+          gh release create v1.0.0 "$FILE" "$FILE.sha256" --target "$TARGET" \
+            --title "SoundHop 1.0.0 · Windows x64" --notes-file notes.md --latest
+          gh release view v1.0.0 --json url,assets,isDraft,isPrerelease,tagName
