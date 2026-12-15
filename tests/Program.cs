@@ -1,5 +1,12 @@
 using SoundHop.Audio;
+using SoundHop;
 using System.Runtime.InteropServices;
+
+if (args.Length == 2 && args[0] == "--qr")
+{
+    File.WriteAllBytes(args[1], PairingCode.Pixels("http://192.168.123.254:65535/#0123456789abcdef0123456789abcdef"));
+    return;
+}
 
 if (args.Contains("--serve"))
 {
