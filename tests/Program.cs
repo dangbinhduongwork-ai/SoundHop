@@ -15,6 +15,19 @@ if (args.Length == 2 && args[0] == "--qr")
     return;
 }
 
+if (args.Contains("--serve-cable"))
+{
+    string id = Output.List().First(device => device.Name == "CABLE Input (VB-Audio Virtual Cable)").Id;
+    await using var host = new SoundHop.Streaming.Session(System.Net.IPAddress.Loopback, id);
+    await host.StartAsync();
+    Console.WriteLine(host.Link);
+    while (await Console.In.ReadLineAsync() == "tone")
+    {
+        if (host.Listener != null) CableCheck.Render(id);
+    }
+    return;
+}
+
 if (args.Contains("--serve"))
 {
     await using var host = new SoundHop.Streaming.Session(System.Net.IPAddress.Loopback, Output.ToneId);

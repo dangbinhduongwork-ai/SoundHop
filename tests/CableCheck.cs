@@ -47,7 +47,7 @@ internal static class CableCheck
         Console.WriteLine("PASS Windows render and loopback on VB-CABLE");
     }
 
-    private static void Render(string id)
+    internal static void Render(string id)
     {
         var devices = (IDevices)new Enumerator();
         devices.GetDevice(id, out var output);
