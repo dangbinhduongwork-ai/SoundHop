@@ -1,6 +1,14 @@
 using SoundHop.Audio;
 using System.Runtime.InteropServices;
 
+if (args.Contains("--serve"))
+{
+    await using var host = new SoundHop.Streaming.Session(System.Net.IPAddress.Loopback, Output.ToneId);
+    await host.StartAsync();
+    Console.WriteLine(host.Link);
+    await Console.In.ReadLineAsync();
+    return;
+}
 static void Check(bool ok, string name)
 {
     if (!ok) throw new InvalidOperationException(name);
@@ -44,3 +52,5 @@ using (var stop = new CancellationTokenSource(3000))
     }, () => {}, stop.Token);
     Check(left && right, "stereo diagnostic tone and cancellation");
 }
+try { await SessionChecks.Run(Check); }
+catch (Exception e) { Console.Error.WriteLine(e); Environment.ExitCode = 1; }
