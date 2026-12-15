@@ -1,0 +1,149 @@
+<Window x:Class="SoundHop.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="SoundHop" Width="882" Height="608" MinWidth="640" MinHeight="435"
+    Background="#101520" Foreground="#F4F7FD" FontFamily="Segoe UI" FontSize="14"
+    WindowStartupLocation="CenterScreen" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Accent" Color="#7AF2C6"/>
+    <SolidColorBrush x:Key="Muted" Color="#B1BCCE"/>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#EDF3FC"/>
+      <Setter Property="Background" Value="#283449"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Padding" Value="16,8"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Face" CornerRadius="10" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="Opacity" Value=".85"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Face" Property="Opacity" Value=".67"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Face" Property="Opacity" Value=".44"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBoxItem">
+            <Border x:Name="B" CornerRadius="6" Background="Transparent" Padding="12,10">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsSelected" Value="True"><Setter TargetName="B" Property="Background" Value="#29484A"/></Trigger>
+              <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="B" Property="Background" Value="#364765"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Height" Value="46"/>
+      <Setter Property="Foreground" Value="#F1F5FE"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBox">
+            <Grid>
+              <ToggleButton x:Name="Box" Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                <ToggleButton.Template>
+                  <ControlTemplate TargetType="ToggleButton">
+                    <Border CornerRadius="10" BorderBrush="#39465E" BorderThickness="1" Background="#1A2231">
+                      <Path HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,18,0" Stroke="#CBD9EA" StrokeThickness="1.5" Data="M0 0L5 5L10 0"/>
+                    </Border>
+                  </ControlTemplate>
+                </ToggleButton.Template>
+              </ToggleButton>
+              <TextBlock IsHitTestVisible="False" Foreground="#F1F5FE" Text="{Binding SelectedItem, RelativeSource={RelativeSource TemplatedParent}}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="14,0,42,0"/>
+              <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False">
+                <Border CornerRadius="10" BorderThickness="1" BorderBrush="#425370" Background="#1C2535" Padding="4" MinWidth="{TemplateBinding ActualWidth}">
+                  <ScrollViewer MaxHeight="270" VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer>
+                </Border>
+              </Popup>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Viewbox Stretch="Uniform">
+    <Grid Background="#101520" Width="866" Height="564" Margin="0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="78"/><RowDefinition Height="*"/><RowDefinition Height="50"/>
+      </Grid.RowDefinitions>
+      <DockPanel Margin="32,0">
+        <Border DockPanel.Dock="Left" Width="39" Height="39" CornerRadius="12" Background="{StaticResource Accent}">
+          <Path HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="#102A2A" StrokeThickness="3.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                Data="M2 11v4 M8 5v16 M14 1v24 M20 8v11 M26 10v5"/>
+        </Border>
+        <TextBlock Text="SoundHop" DockPanel.Dock="Left" FontSize="25" FontWeight="Bold" Margin="11,0,0,2" VerticalAlignment="Center"/>
+        <Button DockPanel.Dock="Right" Height="35" Click="HelpClick" Padding="14,5" Content="Hướng dẫn" FontSize="13"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="8,0,20,0" VerticalAlignment="Center">
+          <Ellipse x:Name="Indicator" Width="8" Height="8" Fill="#A2AEC1" Margin="0,0,8,0"/>
+          <TextBlock x:Name="Status" Text="Chưa phát" Foreground="{StaticResource Muted}" FontWeight="SemiBold" FontSize="13"/>
+        </StackPanel>
+      </DockPanel>
+      <Grid Grid.Row="1" Margin="32,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="438"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <StackPanel Margin="0,10,28,0">
+          <TextBlock Text="Phát từ máy tính" FontSize="30" FontWeight="SemiBold"/>
+          <TextBlock Text="Truyền âm thanh tới iPhone qua mạng nội bộ." Foreground="{StaticResource Muted}" Margin="0,5,0,23"/>
+          <TextBlock Text="Nguồn âm thanh" FontWeight="SemiBold" Margin="0,0,0,8"/>
+          <ComboBox x:Name="Sources" AutomationProperties.Name="Nguồn âm thanh"/>
+          <DockPanel Margin="1,10,0,22" Height="20">
+            <TextBlock Text="48 kHz  ·  Stereo" DockPanel.Dock="Right" FontSize="12" Foreground="{StaticResource Muted}" Margin="12,0,0,0"/>
+            <UniformGrid x:Name="Meter" Rows="1" Columns="32" Height="9" VerticalAlignment="Center"/>
+          </DockPanel>
+          <TextBlock Text="Mạng kết nối" FontWeight="SemiBold" Margin="0,0,0,8"/>
+          <DockPanel>
+            <Button x:Name="Refresh" DockPanel.Dock="Right" Content="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="17" Width="46" Height="46" Padding="0" Click="RefreshClick" ToolTip="Tìm lại nguồn âm và mạng" AutomationProperties.Name="Làm mới"/>
+            <ComboBox x:Name="Networks" Margin="0,0,9,0" AutomationProperties.Name="Mạng kết nối"/>
+          </DockPanel>
+          <TextBlock x:Name="Hint" TextWrapping="Wrap" Foreground="{StaticResource Muted}" FontSize="13" LineHeight="19" Height="55" Margin="0,12,0,4"/>
+          <Button x:Name="Toggle" Background="{StaticResource Accent}" Foreground="#0C2923" FontSize="16" Height="51" Click="ToggleClick" IsDefault="True">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock x:Name="PlayIcon" Text="&#xE768;" FontFamily="Segoe MDL2 Assets" FontSize="17" VerticalAlignment="Center" Margin="0,0,10,0"/>
+              <TextBlock x:Name="PlayText" Text="Bắt đầu phát"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+        <Border Grid.Column="1" BorderThickness="1" BorderBrush="#2E3B50" CornerRadius="22">
+          <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint=".6,1">
+              <GradientStop Color="#1D323E" Offset="0"/><GradientStop Color="#191F2F" Offset="1"/>
+            </LinearGradientBrush>
+          </Border.Background>
+          <StackPanel HorizontalAlignment="Center" Width="326">
+            <TextBlock Text="Kết nối iPhone" FontWeight="SemiBold" FontSize="21" HorizontalAlignment="Center" Margin="0,22,0,8"/>
+            <Grid Height="218">
+              <Grid x:Name="Placeholder">
+                <Ellipse Width="204" Height="204" Stroke="#2D4955" StrokeDashArray="4 5"/>
+                <Ellipse Width="170" Height="170" Fill="#203843" Stroke="#335861"/>
+                <Border Width="82" Height="142" Background="#101A28" BorderBrush="#8BEACF" BorderThickness="3" CornerRadius="18">
+                  <Grid>
+                    <Border Width="28" Height="6" CornerRadius="3" VerticalAlignment="Top" Margin="0,9,0,0" Background="#46616B"/>
+                    <Path HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="{StaticResource Accent}" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M3 18v7 M12 9v25 M21 3v37 M30 12v18 M39 17v9"/>
+                    <Border Width="29" Height="3" CornerRadius="2" VerticalAlignment="Bottom" Margin="0,0,0,8" Background="#6B858B"/>
+                  </Grid>
+                </Border>
+              </Grid>
+              <Image x:Name="Qr" Width="205" Height="205" RenderOptions.BitmapScalingMode="NearestNeighbor" SnapsToDevicePixels="True" AutomationProperties.Name="Mã QR phiên nghe"/>
+            </Grid>
+            <TextBlock Name="PairHint" Margin="12,9,12,0" TextWrapping="Wrap" TextAlignment="Center" FontSize="14" LineHeight="21" Height="58" Foreground="#CBD5E4"/>
+            <Button Name="Copy" HorizontalAlignment="Center" Padding="18,9" Content="Sao chép liên kết" IsEnabled="False" Click="CopyClick"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+      <DockPanel Grid.Row="2" Margin="32,0">
+        <TextBlock DockPanel.Dock="Right" Text="SoundHop   1.0" VerticalAlignment="Center" Foreground="#94A2BA" FontSize="12"/>
+        <TextBlock Text="Chỉ dùng trên mạng riêng tin cậy. Thu nhỏ cửa sổ để chạy dưới khay hệ thống." VerticalAlignment="Center" Foreground="#9DAEC3" FontSize="12"/>
+      </DockPanel>
+    </Grid>
+  </Viewbox>
+</Window>
