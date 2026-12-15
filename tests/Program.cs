@@ -7,6 +7,13 @@ static void Check(bool ok, string name)
     Console.WriteLine("PASS " + name);
 }
 
+if (args.Contains("--cable"))
+{
+    try { await CableCheck.Run(); }
+    catch (Exception error) { Console.Error.WriteLine(error); Environment.ExitCode = 1; }
+    return;
+}
+
 if (args.Contains("--devices"))
 {
     var devices = Output.List();
