@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn SoundHop 1.0</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#1a2b39;background:#f2f6f8;font:16px/1.6 "Segoe UI",Arial,sans-serif}
+header{background:#101a29;color:white;padding:42px 24px 34px}header>div,main{max-width:850px;margin:auto}
+.brand{font-size:21px;letter-spacing:-.6px;font-weight:700;display:flex;align-items:center;gap:10px;color:#7af2c6}
+h1{font-size:clamp(27px,5vw,40px);line-height:1.22;letter-spacing:-1.2px;margin:27px 0 12px}header p{color:#c4d3e2;margin:0}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}nav a{background:#243349;color:#eff6ff;text-decoration:none;border-radius:9px;padding:6px 13px;font-size:14px}
+main{padding:24px 0 52px}section{background:white;padding:24px 32px;margin:0 0 18px;border:1px solid #dce4ea;border-radius:17px;scroll-margin:14px}
+h2{font-size:23px;color:#132437;letter-spacing:-.45px;margin:0 0 13px}h3{font-size:17px;margin:22px 0 5px}p{margin:6px 0 12px}
+b{font-weight:650}ol,ul{margin:8px 0;padding-left:24px}li{padding:4px 0 5px 5px}li::marker{color:#067957;font-weight:bold}
+aside{background:#e3f8f1;border-left:4px solid #128267;border-radius:8px;margin-top:18px;padding:12px 18px}
+a{color:#006650}code{font-size:.94em;background:#edf1f6;border-radius:5px;padding:2px 4px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{vertical-align:top;padding:10px;border-bottom:1px solid #e0e7ee}th{background:#eef4f8}
+footer{color:#516274;font-size:14px;text-align:center}
+@media(max-width:890px){main{padding:16px 12px}section{padding:19px}td,th{padding:7px}}
+@media print{body{background:white;font-size:11pt}header{background:white;color:black;padding:0}.brand,header p{color:#234}nav{display:none}section{border:0;padding:0}li,tr,aside,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="brand"><svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#7af2c6"/><path d="M7 15v3m4.5-8v12M16 6v20m4.5-14v9M25 14v4" stroke="#0d2426" stroke-width="2.8" stroke-linecap="round"/></svg>SoundHop &nbsp;·&nbsp; 1.0</div>
+<h1>Nghe tiếng PC qua tai nghe Bluetooth</h1>
+<p>PC truyền âm thanh qua mạng nhà đến Safari. iPhone phát âm thanh ra tai nghe đã ghép đôi.</p>
+<nav><a href="#start">Bắt đầu</a><a href="#private">Tắt tiếng loa PC</a><a href="#player">Điều khiển</a><a href="#fix">Sửa lỗi</a><a href="#privacy">Quyền riêng tư</a></nav>
+</div></header>
+<main>
+<section id="start">
+<h2>1. Kết nối lần đầu</h2>
+<ol>
+<li><b>Trên iPhone</b>, vào Cài đặt → Bluetooth. Kết nối tai nghe và thử nghe một bài nhạc trên iPhone. Sau đó dừng bài nhạc và giảm âm lượng xuống mức vừa phải.</li>
+<li><b>Kiểm tra mạng.</b> Cho iPhone và PC dùng cùng bộ phát Wi-Fi. PC cắm dây Ethernet cũng được. Tránh mạng khách tách biệt các thiết bị. Chỉ dùng mạng riêng mà bạn tin cậy.</li>
+<li><b>Trên PC</b>, giải nén toàn bộ gói nếu bạn dùng bản ZIP. Mở <code>SoundHop.exe</code> trong thư mục đã giải nén. Giữ các tệp DLL, JSON và hướng dẫn bên cạnh ứng dụng. Windows có thể báo nhà phát hành chưa xác định vì bản này chưa ký số.</li>
+<li><b>Thử đường truyền.</b> Ở mục Nguồn âm thanh chọn <b>Âm thử • Trái rồi phải</b>. Trong Mạng kết nối, chọn Ethernet hoặc Wi-Fi đang nối với bộ phát nhà bạn. Tránh vEthernet, WSL, VPN và mạng máy ảo.</li>
+<li>Nhấn <b>Bắt đầu phát</b>. Nếu Windows hỏi về tường lửa, chỉ cho phép SoundHop trên <b>Private networks</b> của gia đình. Không tắt tường lửa và không mở cổng trên router.</li>
+<li><b>Dùng Camera iPhone</b> quét QR trong cửa sổ. Chạm vào liên kết để mở bằng Safari. Bấm <b>Bắt đầu nghe</b> trên trang. Nếu iOS hỏi quyền mạng cục bộ, ứng dụng cần quyền này để kết nối PC.</li>
+<li>Bạn sẽ nghe một nốt trầm bên trái rồi một nốt cao hơn bên phải, lặp lại. Khi đã nghe rõ, bấm <b>Dừng phát</b> trên PC.</li>
+<li>Đổi nguồn thành <b>Đầu ra mặc định của Windows</b> hoặc đúng loa đang phát nhạc. Mở video trên PC. Nhấn <b>Bắt đầu phát</b>, quét <b>mã QR mới</b> và bấm <b>Bắt đầu nghe</b>.</li>
+</ol>
+<aside>Nếu bạn muốn nghe ngay, có thể chọn đầu ra Windows từ đầu và bỏ qua bước thử hai kênh. Mỗi lần phát lại trên PC sẽ tạo phiên mới. Không dùng đường dẫn cũ.</aside>
+</section>
+<section id="private">
+<h2>2. Chỉ nghe bằng tai nghe, giữ loa PC im lặng</h2>
+<p>SoundHop thu tín hiệu đang phát trên một đầu ra. Chọn loa vật lý có thể làm loa và tai nghe cùng phát, tạo tiếng vọng. Nếu máy đã có VB-Audio Virtual Cable, hãy dùng cách sau.</p>
+<ol>
+<li>Ghi nhớ tên đầu ra hiện tại để khôi phục sau khi nghe. Dừng phiên trên PC.</li>
+<li>Trên Windows mở <b>Cài đặt → Hệ thống → Âm thanh → Đầu ra</b>. Chọn <b>CABLE Input (VB-Audio Virtual Cable)</b>. Đây là thiết bị phát của Windows. Không chọn CABLE Output ở mục micro hoặc CABLE In 16ch.</li>
+<li>Trong SoundHop, chọn đúng <b>CABLE Input (VB-Audio Virtual Cable)</b> ở Nguồn âm thanh. Nếu không thấy, nhấn nút làm mới cạnh tên mạng.</li>
+<li>Phát nhạc trên PC. Bấm <b>Bắt đầu phát</b>, quét mã mới, bấm nghe. Nếu ứng dụng phát nhạc vẫn phát qua loa, kiểm tra đầu ra riêng của ứng dụng trong Bộ trộn âm lượng hoặc mở lại ứng dụng đó.</li>
+<li>Khi nghe xong, chọn lại loa hoặc màn hình ban đầu trong cài đặt Âm thanh của Windows.</li>
+</ol>
+<p>Nếu chưa có thiết bị ảo, bạn vẫn có thể thử bằng đầu ra mặc định. <a href="https://vb-audio.com/Cable/">VB‑CABLE</a> là tùy chọn của bên thứ ba. SoundHop không cài trình điều khiển hay tự thay đổi đầu ra.</p>
+</section>
+<section id="player">
+<h2>3. Điều khiển và độ trễ</h2>
+<ul>
+<li><b>Vạch xanh trên PC</b> thể hiện mức tín hiệu thu được. Trạng thái Đã kết nối cho biết một trình duyệt đã kết nối thành công. Sóng trên iPhone biểu diễn tín hiệu nhận trước khi điều chỉnh âm lượng.</li>
+<li><b>Âm lượng</b> trên trang điều chỉnh âm của SoundHop. Nút âm lượng của iPhone điều khiển mức phát chung. Chọn tai nghe trong Trung tâm điều khiển nếu tiếng ra loa điện thoại.</li>
+<li><b>Thu nhỏ</b> đưa SoundHop xuống khay hệ thống. Bấm biểu tượng xanh để hiện lại, hoặc bấm chuột phải để dừng và thoát. Nút đóng cửa sổ kết thúc phiên.</li>
+<li><b>Ngắt kết nối</b> trên iPhone chỉ ngừng nghe. Bấm <b>Dừng phát</b> trên PC để ngừng thu âm và hủy liên kết. Muốn đổi mạng hoặc nguồn, dừng phát trước.</li>
+</ul>
+<table><thead><tr><th>Bộ đệm</th><th>Khi nào nên chọn</th></tr></thead>
+<tbody>
+<tr><td>Nhanh · 40 ms</td><td>Wi-Fi mạnh, xem video. Chọn Cân bằng nếu có tiếng lách tách.</td></tr>
+<tr><td>Cân bằng · 80 ms</td><td>Mặc định để bắt đầu nghe nhạc hoặc học trực tuyến.</td></tr>
+<tr><td>Ổn định · 160 ms</td><td>Khi Wi-Fi chập chờn. Âm thanh có thể chậm hơn hình.</td></tr>
+</tbody></table>
+<p>Đây là thời gian đệm mục tiêu trên trình duyệt. Độ trễ còn phụ thuộc Windows, Wi-Fi, Safari và tai nghe Bluetooth. SoundHop không tự đồng bộ hình PC với tiếng trên iPhone.</p>
+</section>
+<section id="fix">
+<h2>4. Xử lý sự cố</h2>
+<h3>Trang không mở hoặc Safari báo mất kết nối</h3>
+<p>Kiểm tra PC còn hiển thị mã hiện tại. Đảm bảo điện thoại dùng Wi-Fi nhà, PC chọn đúng mạng và router cho phép hai máy liên lạc. Không dùng Wi-Fi khách. Kiểm tra quyền mạng riêng của SoundHop trong tường lửa Windows. Sau khi đổi mạng, nhấn làm mới, phát lại rồi quét mã mới.</p>
+<h3>Không quét được QR</h3>
+<p>Phóng lớn cửa sổ, kiểm tra đủ sáng hoặc dùng nút Sao chép liên kết. Chuyển nguyên liên kết cho iPhone của bạn qua kênh riêng rồi mở trực tiếp trong Safari. Phần sau dấu # là khóa phiên, tránh gửi cho người khác.</p>
+<h3>Âm thử nghe được nhưng nhạc không phát</h3>
+<p>Nếu vạch mức âm trên PC không chuyển động khi mở nhạc, chọn lại đúng đầu ra trong Windows và SoundHop. Kiểm tra âm lượng của ứng dụng. Thử tệp nhạc thông thường. Nội dung có bảo vệ hoặc ứng dụng dùng chế độ âm thanh độc quyền có thể không thu được.</p>
+<h3>Đã kết nối nhưng không có tiếng</h3>
+<p>Thử nguồn Âm thử. Tăng nhẹ âm lượng cả trang và iPhone. Kiểm tra đích phát lại trên iPhone. Nếu vẫn im, thử phát qua loa điện thoại để tách lỗi Bluetooth. Khi thay thiết bị trên PC, dừng và phát lại.</p>
+<h3>Tiếng ngắt, giật hoặc chậm</h3>
+<p>Đến gần bộ phát, ưu tiên 5 GHz nếu tín hiệu tốt, ngừng tải nặng và thử mức 160 ms nếu bị ngắt. Nếu tiếng chậm, thử mức 40 ms và so sánh loa iPhone với tai nghe. Khi mất Wi-Fi ngắn, trang thử kết nối lại. Nếu đã hết lượt, chạm Nghe lại.</p>
+<h3>Khóa màn hình hoặc có cuộc gọi thì mất tiếng</h3>
+<p>iOS có thể tạm ngưng Web Audio. Mở lại thẻ Safari và bấm Tiếp tục nghe hoặc Nghe lại. Giữ Safari ở phía trước nếu cần nghe liên tục. Không đảm bảo phát nền khi màn hình khóa.</p>
+<h3>Đã có máy khác đang nghe</h3>
+<p>Mỗi phiên chỉ cho một trình duyệt. Đóng thẻ cũ rồi thử lại sau tối đa 18 giây. Nếu không nhận ra máy đang nghe, dừng phát ngay và tạo mã mới.</p>
+<h3>Máy khác mở tệp EXE báo thiếu .NET</h3>
+<p>Gói nhẹ dùng Windows 10/11 x64 cần cả .NET Desktop Runtime 10 x64 và ASP.NET Core Runtime 10 x64. Kiểm tra trên <a href="https://dotnet.microsoft.com/download/dotnet/10.0">trang chính thức của Microsoft</a>. Gói tự chứa do quy trình phát hành tạo đã kèm runtime.</p>
+</section>
+<section id="privacy">
+<h2>5. Quyền riêng tư và giới hạn</h2>
+<p>Ứng dụng bắt đầu thu khi bạn bấm Bắt đầu phát. Toàn bộ âm thanh trên đầu ra đã chọn, kể cả thông báo và cuộc gọi, có thể truyền sang điện thoại. SoundHop không lưu bản ghi, không cần tài khoản và không bật micro.</p>
+<p>Mỗi phiên có khóa ngẫu nhiên, nhưng HTTP và WebSocket nội bộ <b>không mã hóa lưu lượng</b>. Không dùng trên Wi-Fi công cộng, mạng khách hoặc mạng có người lạ. Không đăng ảnh QR hay đường dẫn còn hiệu lực. Luôn nhấn Dừng phát khi xong.</p>
+</section>
+<footer>SoundHop 1.0 · Windows x64 · Nghe một chiều trong mạng nội bộ</footer>
+</main>
+</body>
+</html>
